@@ -382,7 +382,7 @@ Remap system behavior
 
 
 8. Validation & Testing
-9. 
+   
 The firmware has been validated on real hardware across extended testing sessions.
 
 
