@@ -117,7 +117,7 @@ Look at the guide for wiring diagrams! [Rapid Fire Phoenix Rebirth Edition 1.2v 
 
 <img width="1000" height="1000" alt="Easy Remap For Ps5 Controller" src="https://github.com/user-attachments/assets/126a11ea-6384-4db8-a7c7-9cef34e75832" />
 
-For older boards, follow the pinout from the ESP32-C3 to the “easy remap” flex cable.
+For other boards, follow the pinout from the ESP32-C3 to the “easy remap” flex cable.
 
 **6. Installation & Web UI Setup**
 
