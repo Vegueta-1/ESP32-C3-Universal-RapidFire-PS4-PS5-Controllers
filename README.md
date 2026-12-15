@@ -8,7 +8,7 @@ Author: Vegueta1
 
 Platform: ESP32-C3 (Super Mini / Seeed Studio XIAO)
 
-1. Overview
+**1. Overview**
 
 RapidFire Phoenix Rebirth Edition V1.2 is a free internal hardware modification for PlayStation 4 and PlayStation 5 controllers that adds advanced rapid-fire functionality, button remapping, tactical assists, macros, and controller-side feature management without requiring external adapters or dongles.
 
@@ -20,7 +20,7 @@ The firmware has been tested extensively on real PlayStation hardware and is des
 
 The project supports a wide range of controller revisions, including the PS4 DualShock 4 (JDM-001 through JDM-055) and PS5 DualSense (BDM-010 through BDM-060).
 
-2. Key Features
+**2. Key Features**
 
 Rapid-Fire Modes: Continuous (adjustable shots per second) and Burst (adjustable shot count).
 
@@ -54,7 +54,7 @@ Persistent Settings: Configuration is stored in NVS and survives power cycles.
 
 Wi-Fi Sleep & Deep Sleep Modes: Configurable power-saving modes to extend battery life.
 
-3. Compatibility
+**3. Compatibility**
 
 Supported Controllers
 
@@ -73,22 +73,23 @@ Supported ESP32-C3 Boards
 
 <img width="520" height="640" alt="Seeed-Studio-XIAO-ESP32-C3" src="https://github.com/user-attachments/assets/93179e63-77cd-47e4-8f9d-b5f600200640" />
 
-4. How It Works (Technical Principle)
+**4. How It Works (Technical Principle)**
 
 Inside every PS4 DualShock 4 and PS5 DualSense controller, the R2 trigger is not a simple digital on/off switch. It is an analog potentiometer connected to a 3.3 V reference line. The ESP32-C3 reads this signal as an analog voltage, not a digital state.
 
 This approach provides two major advantages:
 
-1. Universal Compatibility: It works with any potentiometer value used across all PS4/PS5 controller revisions.
+**1. Universal Compatibility:** It works with any potentiometer value used across all PS4/PS5 controller revisions.
 
-2. Automatic Calibration: The calibration routine learns the controller’s exact idle and fully-pressed voltages, ensuring accurate trigger detection regardless of hardware variation.
+**2. Automatic Calibration:** The calibration routine learns the controller’s exact idle and fully-pressed voltages, ensuring accurate trigger detection regardless of hardware variation.
 
 The ESP32-C3 sits between the controller’s board and the console, intercepting the R2 signal and injecting rapid-fire or remapped inputs as needed.
 
-5. Hardware & Wiring
+**5. Hardware & Wiring**
+
 Look at the guide for wiring diagrams! [Rapid Fire Phoenix Rebirth Edition 1.2v Complete Guide.pdf](https://github.com/Vegueta-1/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/blob/main/Rapid%20Fire%20Phoenix%20Rebirth%20Edition%201.2v%20Complete%20Guide.pdf)
 
-GPIO Mapping – ESP32-C3 Super Mini
+**GPIO Mapping – ESP32-C3 Super Mini**
 
 | GPIO | Function |
 |---|---|
@@ -99,7 +100,8 @@ GPIO Mapping – ESP32-C3 Super Mini
 | GPIO4 | X button output |
 | GPIO5 | Tactile Switch A (input) |
 | GPIO10 | Tactile Switch B (input) |
-GPIO Mapping – Seeed Studio XIAO ESP32-C3
+
+**GPIO Mapping – Seeed Studio XIAO ESP32-C3**
 
 | GPIO | Function |
 |---|---|
@@ -110,15 +112,16 @@ GPIO Mapping – Seeed Studio XIAO ESP32-C3
 | D5 | X button test point (Output) |
 | D3 | Tactile switch A (to GND, input with pull-up) |
 | D10 | Tactile switch B (to GND, input with pull-up) |
+
 <img width="3060" height="4080" alt="Easy Remap For PS4 Controller" src="https://github.com/user-attachments/assets/642f7e6d-ccbd-4d2b-876b-0ad99834c2eb" />
 
 <img width="1000" height="1000" alt="Easy Remap For Ps5 Controller" src="https://github.com/user-attachments/assets/126a11ea-6384-4db8-a7c7-9cef34e75832" />
 
 For older boards, follow the pinout from the ESP32-C3 to the “easy remap” flex cable.
 
-6. Installation & Web UI Setup
+**6. Installation & Web UI Setup**
 
-1. Flash the Firmware
+**1. Flash the Firmware**
 
       Use the web flasher:
 
@@ -136,24 +139,24 @@ For older boards, follow the pinout from the ESP32-C3 to the “easy remap” fl
 User Guide
 See the [Complete User Guide (PDF)](https://github.com/Vegueta-1/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/blob/main/Rapid%20Fire%20Phoenix%20Rebirth%20Edition%201.2v%20Complete%20Guide.pdf) in this repository.
 
-2. Power the ESP32-C3
+**2. Power the ESP32-C3**
 
       The device will create a Wi-Fi access point.
 
-3. Connect to the Wi-Fi Network
+**3. Connect to the Wi-Fi Network**
 
 SSID: RAPIDFIRE PHOENIX_v1.2
 
 Password: 12345678
 
-4. Open the Web Interface
+**4. Open the Web Interface**
 
       Navigate to http://192.168.4.1 in a browser. The themed dashboard will load.
 <img width="2559" height="1439" alt="Rapid Fire Phoenix Rebirth Edition top UI" src="https://github.com/user-attachments/assets/8396a651-dd8c-4d34-b9c6-b2f6765997b3" />
 
 <img width="2557" height="1435" alt="Rapid Fire Phoenix Rebirth Edition Bottom UI" src="https://github.com/user-attachments/assets/49c277d8-dade-4d97-bbcb-6b610aba7aa5" />
 
-5. Configure & Calibrate
+**5. Configure & Calibrate**
 
       Use the web UI to set rapid-fire modes, remap buttons, adjust jitter, and run the calibration routine.
 
@@ -177,7 +180,7 @@ Version 1.2 introduces direct controller button combinations that allow feature 
 | X + A + B | Enter Deep Sleep |
 | Circle + A + B | Restore Default Wi-Fi Credentials |
 
-7. Version History (V1.2 Rebirth Edition)
+**7. Version History (V1.2 Rebirth Edition)**
    
 Version 1.2 is a major feature update introducing new tactical assists, controller-side feature management, advanced diagnostics, backup tools, and enhanced power management while maintaining the stable rapid-fire behavior users expect.
 
@@ -231,7 +234,7 @@ Macro engine functionality
 
 Remap system behavior
 
-8. Validation & Testing
+**8. Validation & Testing**
    
 The firmware has been validated on real hardware across extended testing sessions.
 
