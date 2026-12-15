@@ -7,7 +7,7 @@
       "chipFamily": "ESP32-C3",
       "parts": [
         {
-          "path": "Phoenix_Rebirth_V1.2-r28_SUPERMINI",
+          "path": "Phoenix_Rebirth_V1.2-r28_SUPERMINI.bin",
           "offset": 0
         }
       ]
