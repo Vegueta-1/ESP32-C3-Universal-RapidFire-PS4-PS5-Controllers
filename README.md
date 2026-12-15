@@ -1,271 +1,429 @@
-<img width="1600" height="640" alt="ESP32 C3 Universal Rapid-Fire Mod" src="https://github.com/user-attachments/assets/b2eaae76-9be9-4cee-af7f-dd4cde3db464" />
+<img width="1280" height="720" alt="Rapid Fire Phoenix Rebirth Edition BANNER" src="https://github.com/user-attachments/assets/5b1589b4-544a-4ccb-aaa1-0bab799ee455" />
 
-ESP32-C3 Universal Rapid-Fire & Remap
-Version 0.9.12-r4
 
-Version 0.9.12-r4 is a maintenance and stability release focused on reliability, data integrity, and Web UI improvements. No gameplay behavior, rapid-fire timing, calibration results, or controller compatibility have been changed from v0.9.11.
+Project: Open-source hardware modification for PlayStation 4 and PlayStation 5 controllers
 
-If you experienced crashes, unexpected reboots, Wi-Fi disconnects, or Web UI synchronization issues in v0.9.11, this is the recommended update.
+Current Version: V1.2 (Rebirth Edition)
 
-Rapid-Fire Stability Improvements
+Author: Vegueta1
 
-Rapid-fire operation is now more robust across all supported modes.
+Platform: ESP32-C3 (Super Mini / Seeed Studio XIAO)
 
-Fixed Continuous Mode Stability
 
-A compatibility issue introduced by newer ESP32 framework updates could cause rare crashes during extended Continuous Mode operation. This issue has been fully resolved.
 
-Safe Configuration Saving
+1. Overview
 
-Configuration data and presets are now written safely even while the Web UI is actively modifying settings.
 
-Previously, simultaneous configuration updates and flash writes could occasionally result in:
 
-Wi-Fi disconnections
-Unexpected device reboots
-Configuration corruption under rare conditions
+RapidFire Phoenix Rebirth Edition V1.2 is an open-source internal hardware modification for PlayStation 4 and PlayStation 5 controllers that adds advanced rapid-fire functionality, button remapping, tactical assists, macros, and controller-side feature management without requiring external adapters or dongles.
 
-These synchronization issues have been eliminated.
 
-No Changes to Rapid-Fire Performance
 
-All rapid-fire logic remains unchanged, including:
+The project uses an ESP32-C3 microcontroller installed inside the controller and interfaces directly with the R2 trigger circuit, allowing highly configurable rapid-fire operation while maintaining compatibility across multiple controller revisions.
 
-Fire rate timing
-Pulse width behavior
-Burst-fire operation
-Jitter and humanization
-Existing presets
 
-The mod performs exactly the same on real PS4 and PS5 hardware as it did in v0.9.11, with improved reliability behind the scenes.
 
-Web UI Improvements
+Unlike traditional rapid-fire mods, RapidFire Phoenix includes  trigger calibration, a wireless configuration dashboard, configurable sleep management, crash diagnostics, backup and restore capabilities, and multiple tactical gameplay assists.
 
-Several user interface refinements have been implemented to improve responsiveness and prevent edge-case failures.
 
-Automatic Recovery from "No Data" Conditions
 
-The Web UI now gracefully handles temporary communication interruptions.
+The firmware has been tested extensively on real PlayStation hardware and is designed to support both casual and competitive players who want a low-cost DIY alternative to commercial controller modification systems.
 
-Instead of becoming stuck on a "No Data" screen and requiring a page refresh, the interface will automatically pause updates and resume communication once the device is available again.
 
-More Accurate Calibration Feedback
 
-Calibration steps now display completion indicators only after data acquisition has fully completed.
+The project supports a wide range of controller revisions, including the PS4 DualShock 4 (JDM-001 through JDM-055) and PS5 DualSense (BDM-010 through BDM-060).
 
-This prevents premature success indicators and ensures more reliable calibration results.
 
-Pulse Width Slider Protection
 
-The Pulse Width slider now enforces valid limits based on the currently selected fire rate.
+2. Key Features
 
-This prevents edge cases where invalid values could previously cause automatic resets to 1 ms.
+Rapid-Fire Modes: Continuous (adjustable shots per second) and Burst (adjustable shot count).
 
-Improved Preset Name Handling
+Button Remapping: Map tactile buttons to Square, Triangle, Circle, or Cross.
 
-Preset names containing quotes, special characters, or other problematic formatting are now automatically sanitized to prevent display or parsing issues.
+Tactical Assists: Drop Shot, Jump Shot, Auto Reload, and Bunny Hop.
 
-Language Support
+Macro Playback: Up to 6-step button sequences.
 
-The English / Spanish language selector remains fully supported and continues to remember the user's preference between sessions.
+Randomized Timing (Jitter): Adds humanization to reduce repetitive firing patterns.
 
-Export & Import Improvements
+NEW - Controller Button Combos: Enable, disable, and manage features directly from the controller without opening the Web UI.
 
-The Save Config / Load Config system has been enhanced for better portability and backup reliability.
+Web-Based Configuration: The ESP32-C3 creates its own Wi-Fi access point, allowing configuration through a browser on any phone or PC.
 
-Macro Button Mapping Preservation
+Custom Wi-Fi Credentials: Change the access point name and password directly from the Web UI.
 
-Macro button assignments are now included in export files and restored correctly during import.
+Calibration: The firmware learns the exact idle and fully-pressed voltages of your controller's R2 potentiometer.
 
-Previously, macro step button mappings could be lost when transferring profiles between devices. This issue has been fixed.
+ADC Rail Offset Adjustment: Fine-tune trigger sleep for difficult hardware revisions.
 
-Backward Compatibility Maintained
+Configuration Backup & Restore: Save and restore all settings using JSON configuration files.
 
-Configuration files created with previous firmware versions remain fully supported.
+Diagnostics Export: Export system information for troubleshooting.
 
-When importing an older configuration that does not contain macro mapping information:
+Crash Recovery Logging: Breadcrumb logging helps identify unexpected resets.
 
-Existing macro mappings remain intact
-No settings are erased
-No data is corrupted or overwritten unexpectedly
-Planned for Future Release
+Low-Memory Monitoring: Firmware warns when system resources become low.
 
-Macro timing information (delay and hold duration per step) is still stored locally on each device.
+Persistent Settings: Configuration is stored in NVS and survives power cycles.
 
-Export and import support for macro timing data is planned for a future release while maintaining compatibility with existing backup files.
+Wi-Fi Sleep & Deep Sleep Modes: Configurable power-saving modes to extend battery life.
+
+
+
+3. Compatibility
+
+
+
+Supported Controllers
+
+
+
+Console Controller Model Revisions
+
+
+
+PS4 DualShock 4 JDM-001 / 011 / 020 / 030 / 040 / 050 / 055
+
+
+
+PS5 DualSense BDM-010 / 020 / 030 / 040 / 050 / 60
+
+
+
+Supported ESP32-C3 Boards
+
+
+
+· ESP32-C3 Super Mini (budget-friendly option).
+
+
+
+<img width="411" height="537" alt="esp32-c3-super-mini" src="https://github.com/user-attachments/assets/5dc80786-d5af-4eed-8933-a7bb4ab44912" />
+
+
+
+· Seeed Studio XIAO ESP32-C3. (Compact premium installation option.)
+
+
+
+<img width="520" height="640" alt="Seeed-Studio-XIAO-ESP32-C3" src="https://github.com/user-attachments/assets/93179e63-77cd-47e4-8f9d-b5f600200640" />
+
+
+
+4. How It Works (Technical Principle)
+
+
+
+Inside every PS4 DualShock 4 and PS5 DualSense controller, the R2 trigger is not a simple digital on/off switch. It is an analog potentiometer connected to a 3.3 V reference line. The ESP32-C3 reads this signal as an analog voltage, not a digital state.
+
+
+
+This approach provides two major advantages:
+
+
+
+1. Universal Compatibility: It works with any potentiometer value used across all PS4/PS5 controller revisions.
+
+
+
+2. Automatic Calibration: The calibration routine learns the controller’s exact idle and fully-pressed voltages, ensuring accurate trigger detection regardless of hardware variation.
+
+
+
+The ESP32-C3 sits between the controller’s board and the console, intercepting the R2 signal and injecting rapid-fire or remapped inputs as needed.
+
+
+
+5. Hardware & Wiring
+Look at the guide for wiring diagrams! [Rapid Fire Phoenix Rebirth Edition 1.2v Complete Guide.pdf](https://github.com/user-attachments/files/36397402/Rapid.Fire.Phoenix.Rebirth.Edition.1.2v.Complete.Guide.pdf)
+
+
+
+GPIO Mapping – ESP32-C3 Super Mini
+
+
+
+GPIO Function
+
+
+
+GPIO0 R2 Trigger sense (ADC + Output)
+
+
+
+GPIO1 Square button output
+
+
+
+GPIO2 Triangle button output
+
+
+
+GPIO3 Circle button output
+
+
+
+GPIO4 X button output
+
+
+
+GPIO5 Tactile Switch A (input)
+
+
+
+GPIO10 Tactile Switch B (input)
+
+
+
+
+
+
+
+
+
+GPIO Mapping – Seeed Studio XIAO ESP32-C3
+
+
+
+GPIO Function
+
+
+
+D0 R2 Trigger (ADC + Output)
+
+
+
+D1 Square button test point (Output)
+
+
+
+D2 Triangle button test point (Output)
+
+
+
+D4 Circle button test point (Output)
+
+
+
+D5 X button test point (Output)
+
+
+
+D3 Tactile switch A (to GND, input with pull-up)
+
+
+
+D10 Tactile switch B (to GND, input with pull-up)
+
+
+
+
+
+
+
+
+
+
+<img width="3060" height="4080" alt="Easy Remap For PS4 Controller" src="https://github.com/user-attachments/assets/642f7e6d-ccbd-4d2b-876b-0ad99834c2eb" />
+
+<img width="1000" height="1000" alt="Easy Remap For Ps5 Controller" src="https://github.com/user-attachments/assets/126a11ea-6384-4db8-a7c7-9cef34e75832" />
+
+
+For older boards, follow the pinout from the ESP32-C3 to the “easy remap” flex cable.
+
+
+
+
+
+
+
+6. Installation & Web UI Setup
+
+1. Flash the Firmware
+
+
+      Use the web flasher:
+
+      https://vegueta-1.github.io/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/web_flasher.html.
+
+User Guide
+See attached RapidFire Phoenix Rebirth Edition V1.2 User Guide.
+
+
+
+2. Power the ESP32-C3
+
+      The device will create a Wi-Fi access point.
+
+
+
+3. Connect to the Wi-Fi Network
+
+SSID: RAPIDFIRE PHOENIX_v1.2
+
+Password: 12345678
+
+
+4. Open the Web Interface
+
+
+      Navigate to http://192.168.4.1 in a browser. The themed dashboard will load.
+<img width="2559" height="1439" alt="Rapid Fire Phoenix Rebirth Edition top UI" src="https://github.com/user-attachments/assets/8396a651-dd8c-4d34-b9c6-b2f6765997b3" />
+
+<img width="2557" height="1435" alt="Rapid Fire Phoenix Rebirth Edition Bottom UI" src="https://github.com/user-attachments/assets/49c277d8-dade-4d97-bbcb-6b610aba7aa5" />
+
+
+
+5. Configure & Calibrate
+
+
+
+      Use the web UI to set rapid-fire modes, remap buttons, adjust jitter, and run the calibration routine.
+
+
+
+Online Play Advisory: When playing online, it is recommended to use Jitter at 17% as an additional layer of protection against pattern detection. Refer to the example test in the attached user guide.
+
+
+
+
+
+NEW - Controller Button Combos (V1.2)
+
+Version 1.2 introduces direct controller button combinations that allow feature control without opening the Web UI.
+
+
+
+Combo	Function
+
+Circle + A	Disable All Features
+
+Square + A	Toggle Macro
+
+X + A	Toggle Continuous Rapid-Fire
+
+Triangle + A	Toggle Burst Mode
+
+Circle + B	Toggle Drop Shot
+
+Square + B	Toggle Auto Reload
+
+Triangle + B	Toggle Jump Shot
+
+X + B	Toggle Bunny Hop
+
+Triangle + A + B	Enter Wi-Fi Sleep
+
+X + A + B	Enter Deep Sleep
+
+Circle + A + B	Restore Default Wi-Fi Credentials
+
+
+
+
+7. Version History (V1.2 Rebirth Edition)
+   
+Version 1.2 is a major feature update introducing new tactical assists, controller-side feature management, advanced diagnostics, backup tools, and enhanced power management while maintaining the stable rapid-fire behavior users expect.
+
+
+
+New Features
+
+NEW Controller Button Combo System
+
+Bunny Hop Tactical Assist
+
+Configurable Wi-Fi Sleep
+
+Configurable Deep Sleep
+
+Custom Wi-Fi AP Name & Password
+
+ADC Rail Offset Adjustment
+
+Configuration Backup & Restore
+
+Diagnostics Export
+
+Crash Breadcrumb Logging
+
+Low Memory Detection
+
+
+Improvements
+
+Enhanced configuration management
+
+Improved power-saving behavior
+
+Better system recovery after unexpected resets
+
+Improved diagnostic visibility
+
+More flexible calibration options
+
 
 What Has NOT Changed
 
-This release does not modify any user-facing gameplay behavior.
+Rapid-Fire timing and responsiveness
 
-The following remain identical to v0.9.11:
+Burst-fire operation
 
-Rapid-fire timing and responsiveness
-Burst-fire behavior
-Jitter and humanization algorithms
-Calibration process and results
-GPIO assignments
-Sleep and wake operation
-Web UI layout and controls
-Default preset values
+Human Behavior (Jitter) system
 
-If it worked in v0.9.11, it will work exactly the same in v0.9.12-r4.
+Trigger calibration methodology
 
-Recommended Update
+GPIO button assignments
 
-v0.9.12-r4 is strongly recommended for all users, especially anyone who experienced:
+Macro engine functionality
 
-ESP32 crashes
-Random reboots
-Wi-Fi disconnects
-"No Data" Web UI freezes
-Configuration save issues
+Remap system behavior
 
-This release focuses entirely on improving stability, reliability, and long-term operation while preserving the exact behavior users expect from previous versions.
 
-Same features. Same feel. More reliable.
+8. Validation & Testing
+9. 
+The firmware has been validated on real hardware across extended testing sessions.
 
-v0.9.12-r4
 
-Hardware Validated
 
-Tested:
-- PS5 DualSense + ESP32-C3 Super Mini
-- PS4 DualShock 4 JDM-055 + ESP32-C3 XIAO
+PS5 DualSense (BDM-010) + ESP32-C3 Super Mini
+Validated during development and hardware integration testing.
 
-Validation:
-- Extended sustained rapid-fire testing
-- Hundreds of thousands of trigger events
-- Web UI active
-- No kernel panic
-- No Guru Meditation
-- No watchdog reset
-- No hard crash
-- No WebSocket crash
 
-flash via web app here: https://vegueta-1.github.io/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/web_flasher.html
 
-Video Test on MW4 Beta: https://youtu.be/zJLvwunxujc
+PS4 DualShock 4 (JDM-055) + Seeed Studio XIAO ESP32-C3
+Primary daily development platform used throughout development and gameplay testing.
 
-Supports:
 
-PS4 Dual Shock: JDM‑001 / 011 / 020 / 030 / 040 / 050 / 055
 
-PS5 Dual Sense: BDM‑010 / 020 / 030 / 040 / 050
+Stress Test Results
 
+Extended rapid-fire testing
 
-How the Mod Detects & Works on ANY PS4/PS5 R2 Trigger
-The “Universal” compatibility comes from understanding what the R2 trigger actually is.
+Hundreds of thousands of trigger activations
 
-Inside every PS4 Dual Shock and PS5 Dual Sense controller, the R2 trigger is not a simple digital on/off switch. It is an analog potentiometer connected to a 3.3V reference line.
+Long-duration gameplay sessions
 
-The ESP32‑C3 reads this signal as an analog voltage, not a digital state.
-This provides two major advantages:
+Web UI active during testing
 
--It works with any potentiometer value used across all PS4/PS5 controller revisions.
+Configuration save/load validation
 
--The calibration routine automatically learns your controller’s exact idle and fully‑pressed voltages, ensuring accurate trigger detection regardless of hardware variation.
+Macro validation testing
 
-What the Hardware Mod Actually Does
-This is a hardware mod installed inside your PS4 Dual Shock or PS5 Dual Sense controller.
-The ESP32‑C3 microcontroller sits between the controller board and the console, intercepting the R2 signal and providing advanced functionality:
+Results
 
-- Rapid‑Fire (continuous or burst modes)
+No Guru Meditation errors
 
-- Button Remapping (map tactile buttons to Square, Triangle, Circle, or X)
+No watchdog resets
 
-- Tactical Assists (Drop Shot, Jump Shot, Auto Reload)
+No WebSocket crashes
 
-- Macro Playback (up to 6‑step button sequences)
+No hard crashes observed during testing
 
-- Randomized Timing to reduce anti‑cheat pattern detection
-  
-- You configure everything through a web interface hosted on the ESP32's own WiFi access point.
+Stable operation across supported hardware
 
 
-Hardware & Connection
+Disclaimer
 
-ESP32-C3 Super Mini ✅ Works (cheaper)
-
-
-<img width="411" height="537" alt="esp32-c3-super-mini-pinout" src="https://github.com/user-attachments/assets/8b207134-174b-4caf-ba75-2d31c412f810" />
-
-
-GPIO Mapping (ESP32-C3 Super Mini)
-
-GPIO0- R2 Trigger sense (ADC + Output)
-
-GPIO1- Square button output
-
-GPIO2- Triangle button output
-
-GPIO3- Circle button output
-
-GPIO4- X button output
-
-GPIO5- Tactile Switch A (input)
-
-GPIO8- Onboard Status LED
-
-GPIO10- Tactile Switch B (input)
-
-Seeed Studio Xiao ESP32-C3 ✅ Works
-
-<img width="520" height="640" alt="Seeed-Studio-XIAO-ESP32-C3" src="https://github.com/user-attachments/assets/4aa57a51-3fe5-4fbe-8491-81e36bfdf7db" />
-
-GPIO Mapping (Seeed Studio Xiao ESP32-C3)
-
-D0- R2 Trigger (ADC + Output)
-
-D1- Square button test point (Output)
-
-D2- Triangle button test point (Output)
-
-D4- Circle button test point (Output)
-
-D5- X button test point (Output)
-
-D3- Tactile switch A (to GND, Input with pull-up)
-
-D10- Tactile switch B (to GND, Input with pull-up)
-
-D9- (Optional) Status LED + resistor (inverted logic)
-
-
-Need an Easy remap for both controller types.
-<img width="1000" height="1000" alt="Easy Remap For Ps5 Controller" src="https://github.com/user-attachments/assets/777e0fc6-fcc5-49d4-ae6a-b43f877f113f" />
-<img width="3060" height="4080" alt="Easy Remap For PS4 Controller" src="https://github.com/user-attachments/assets/59bc2e6d-f080-46a8-8ebd-cb565153e6bb" />
-
-PS4 Wiring diagrams:
-<img width="1600" height="1600" alt="ESP32-C3 Super Mini Original  Wiring Diagram JDM-040 And JDM-055" src="https://github.com/user-attachments/assets/eb79470f-f4b8-422a-876a-d89911c7d02c" />
-
-<img width="1600" height="1600" alt="Seeed Studio Xiao ESP32-C3  Mini  Wiring Diagram JDM-040 And JDM-055" src="https://github.com/user-attachments/assets/ccaec47e-c002-4e07-b144-352b2210e6e3" />
-
-<img width="4080" height="3060" alt="JDM-055 Install" src="https://github.com/user-attachments/assets/0e33c8ad-bbf4-483c-8883-722281a39788" />
-
-<img width="4080" height="3060" alt="JDM-055 Install2" src="https://github.com/user-attachments/assets/ea5d5e5a-73b9-492a-9912-cbc2e35cb2b9" />
-
-PS5 Wiring diagrams:
-note for other boards starting from 30 to 50 versions you tap the R2 trigger from the easy remap flex. And use GPIO Mapping (Seeed Studio Xiao ESP32-C3) if you are installing the Seeed Studio Xiao ESP32-C3 Board for power and GND use Battery pads look Ps4 Diagram for more info.
-
-<img width="1785" height="1176" alt="ESP32-C3 Super Mini Original  Wiring Diagram BDM-010 And BDM-020" src="https://github.com/user-attachments/assets/0a4be449-8e09-41e1-9fb8-fdb13dff9a1f" />
-
-
-
-Connecting to the Web UI
-Power on the ESP32 (it creates a WiFi AP)
-Connect your phone/PC to WiFi: RapidFireMod_v0.9.12
-Password: 12345678
-Open browser → http://192.168.4.1
-The themed dashboard loads
-
-
-<img width="1192" height="1434" alt="Screenshot 2026-10-19 032810" src="https://github.com/user-attachments/assets/ae171142-6f4d-47c6-9662-fb7f037a19f1" />
-<img width="1167" height="582" alt="ESP32-C3 Universal PS4 And PS5 Controller RapidFire Mod v0 9 9_UI" src="https://github.com/user-attachments/assets/e6aa8f23-7d78-4946-894a-b2c59cc16738" />
-
-"For more details on how to use the mod and what each feature does, see the Rapid‑Fire Mod v0.9.12 — Complete User Guide PDF." attached on the page repostory.
-
-
-
-
-
+This project is intended for educational and hobbyist electronics purposes. Users assume all responsibility for modifications performed to their controllers. Installation requires soldering and electronics experience. Improper installation may damage hardware.
