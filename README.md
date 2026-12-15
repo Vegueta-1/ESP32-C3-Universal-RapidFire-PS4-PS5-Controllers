@@ -127,6 +127,8 @@ For older boards, follow the pinout from the ESP32-C3 to the “easy remap” fl
 
       https://vegueta-1.github.io/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/web_flasher.html
 
+ https://vegueta-1.github.io/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/web_flasher.html
+ 
 > ⚠️ **Flashing safety:** Never connect the ESP32-C3 to a PC while the controller is powered on or the battery is connected. Turn the controller **OFF**, disconnect the controller battery, then connect the ESP32-C3 to the PC and flash. Flashing any other way may damage the controller, the ESP32-C3, or the USB port.
 
 **Direct firmware downloads — pick the bin that matches your board** (Super Mini bin on a XIAO, or the other way, will not work right):
