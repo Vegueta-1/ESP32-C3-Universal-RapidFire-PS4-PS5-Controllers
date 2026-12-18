@@ -135,8 +135,10 @@ For other boards, follow the pinout from the ESP32-C3 to the “easy remap” fl
 
 | Board | Firmware | SHA-256 |
 |---|---|---|
-| ESP32-C3 Super Mini | [Phoenix_Rebirth_V1.2-r28_SUPERMINI.bin](https://github.com/Vegueta-1/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/raw/main/Phoenix_Rebirth_V1.2-r28_SUPERMINI.bin) | `eaddb2af5011625cd8a6f9bfbe39e82b228cf97d303b07975869ba19ae35dba5` |
-| Seeed Studio XIAO ESP32-C3 | [Phoenix_Rebirth_V1.2-r28_XIAO.bin](https://github.com/Vegueta-1/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/raw/main/Phoenix_Rebirth_V1.2-r28_XIAO.bin) | `26e8ec5d40716202ca57e4e6f27a9fd05cbb0e066e97ffbb05ec354b25a4e1dc` |
+| ESP32-C3 Super Mini | [Phoenix_Rebirth_V1.2-r29_SUPERMINI.bin](https://github.com/Vegueta-1/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/raw/main/Phoenix_Rebirth_V1.2-r29_SUPERMINI.bin) | `2aa257800821d0ceabd1cef0e38d8343f06f076f4c9e52b57d0045b11fef8de2` |
+| Seeed Studio XIAO ESP32-C3 | [Phoenix_Rebirth_V1.2-r29_XIAO.bin](https://github.com/Vegueta-1/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/raw/main/Phoenix_Rebirth_V1.2-r29_XIAO.bin) | `4e3996868853aa02be38e45fedc3ebeeb38e6c6eea0b8f258a4a0618f8defcfc` |
+
+> V1.2-r29: periodic serial diagnostic output removed for release (development-only). No feature, timing, GPIO, or Web UI changes from r28.
 
 User Guide
 See the [Complete User Guide (PDF)](https://github.com/Vegueta-1/ESP32-C3-Universal-RapidFire-PS4-PS5-Controllers/blob/main/Rapid%20Fire%20Phoenix%20Rebirth%20Edition%201.2v%20Complete%20Guide.pdf) in this repository.
